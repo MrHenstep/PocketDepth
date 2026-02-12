@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+*.so
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data & model weights (large files — track separately or not at all)
+data/raw/
+data/processed/
+checkpoints/*.pt
+checkpoints/*.pth
+checkpoints/*.ckpt
+
+# Outputs (regenerable)
+outputs/pseudo_gt/
+outputs/benchmarks/
+
+# HuggingFace / torch hub cache
+.cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# TensorBoard
+runs/
+
+# Misc
+*.log
