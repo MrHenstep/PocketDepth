@@ -1,0 +1,13 @@
+# Example config for PocketDepth
+experiment_name: test_run
+model:
+  name: dummy_model
+  pretrained: false
+dataset:
+  name: dummy_dataset
+  split: train
+  path: /tmp/dummy
+training:
+  epochs: 2
+  batch_size: 4
+  lr: 0.001
