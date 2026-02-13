@@ -1,0 +1,14 @@
+model:
+  name: midas_dpt_large
+  params:
+    model_name: DPT_Large
+    device: auto
+    load_weights: true
+
+input_image: assets/phase1_sample.jpg
+
+output:
+  dir: outputs/benchmarks/phase1_test_image
+
+visualization:
+  cmap: plasma

@@ -1,0 +1,12 @@
+models:
+  - name: depth_anything_v2_small
+    params:
+      model_id: depth-anything/Depth-Anything-V2-Small-hf
+      device: auto
+      load_weights: true
+
+  - name: midas_dpt_large
+    params:
+      model_name: DPT_Large
+      device: auto
+      load_weights: true

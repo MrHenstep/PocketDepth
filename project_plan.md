@@ -93,6 +93,34 @@ Test: Load each reference model by name from config, run inference
 on a single test image, save and display output depth maps. Assert
 consistent output shape/dtype across models.
 
+Implementation plan for the "single test image" run:
+  1. Add one canonical test image at data/raw/test/phase1_sample.jpg
+     (fixed asset used across models for repeatable outputs).
+  2. Add inference config at configs/inference/phase1_test_image.yaml
+     containing:
+     - model name (registry key),
+     - image path,
+     - output directory (outputs/benchmarks/phase1_test_image/),
+     - device override (cuda/cpu),
+     - visualisation options.
+  3. Add script scripts/run_single_image_inference.py that:
+     - loads config,
+     - instantiates model via model factory,
+     - loads image and runs predict(image),
+     - saves raw depth (.npy) + visual depth PNG,
+     - prints output metadata (shape, dtype, min/max).
+  4. Support running both reference models from CLI by switching
+     only config model name (no code changes).
+  5. Add tests in tests/test_phase1_single_image.py to verify:
+     - script/model path resolution from config,
+     - output files are created,
+     - outputs are 2D depth arrays with consistent dtype contract,
+     - visualisation file is generated.
+  6. Add a short reproducible command in README/project docs, e.g.:
+     python scripts/run_single_image_inference.py --config
+     configs/inference/phase1_test_image.yaml
+     and note expected output location.
+
 ---
 
 ### Phase 2: Datasets

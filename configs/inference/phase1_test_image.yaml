@@ -1,0 +1,14 @@
+model:
+  name: depth_anything_v2_small
+  params:
+    model_id: depth-anything/Depth-Anything-V2-Small-hf
+    device: auto
+    load_weights: true
+
+input_image: assets/phase1_sample.jpg
+
+output:
+  dir: outputs/benchmarks/phase1_test_image
+
+visualization:
+  cmap: plasma
